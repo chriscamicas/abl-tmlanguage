@@ -1,3 +1,10 @@
+1.4.7
+=====
+
+- 🐛 String format + nested curly braces (progress/vscode-abl#650)
+- 🐛 NO-LOCK color not always correct (progress/vscode-abl#646)
+- 🐛 DEFINE PARAMETER with INIT causes string highlighting to spill onto subsequent lines (#94)
+
 1.4.6
 =====
 

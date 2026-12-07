@@ -1,6 +1,6 @@
 {
   "name": "abl-tmlanguage",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "TextMate grammar for Progress OpenEdge ABL Language",
   "main": "",
   "type": "commonjs",
