@@ -265,3 +265,104 @@ describe('UNC path, FQDN, and multiple dots in the quoted filename', () => {
   ];
   shared.itShouldMatchExpectedScopes(statement, expectedTokens);
 });
+
+
+describe('UNC path, FQDN, and multiple dots in the filename', () => {
+  // see: https://github.com/vscode-abl/vscode-abl/issues/362
+  let statement = `{\\\\fileserver.corp.company.com\\shared\\data\\config.backup.2024.07.29.i &DEBUG=TRUE}`;
+  let expectedTokens = [
+    { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+    { "startIndex": 1, "endIndex": 69, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] },  // '\\fileserver.corp.company.com\shared\data\config.backup.2024.07.29.i'
+    { "startIndex": 69, "endIndex": 70, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 70, "endIndex": 76, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "support.other.argument.abl"] },  // '&DEBUG'
+    { "startIndex": 76, "endIndex": 77, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "keyword.operator.abl"] },  // '='
+    { "startIndex": 77, "endIndex": 81, "scopes": ["source.abl", "meta.include.abl", "support.other.argument.abl"] },  // 'TRUE'
+    { "startIndex": 81, "endIndex": 82, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
+
+describe('Preprocessors in filename', () => {
+  // see:https://github.com/progress/vscode-abl/issues/650
+  let statement = `{{&common}g-fmt__.i &new = "new"}`;
+  let expectedTokens = [
+    { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+    { "startIndex": 1, "endIndex": 19, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] },  // '{&common}g-fmt__.i'
+    { "startIndex": 19, "endIndex": 20, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 20, "endIndex": 24, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "support.other.argument.abl"] },  // '&new'
+    { "startIndex": 24, "endIndex": 25, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl"] },  // ' '
+    { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "keyword.operator.abl"] },  // '='
+    { "startIndex": 26, "endIndex": 27, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 27, "endIndex": 28, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
+    { "startIndex": 28, "endIndex": 31, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl"] },  // 'new'
+    { "startIndex": 31, "endIndex": 32, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] },  // '"'
+    { "startIndex": 32, "endIndex": 33, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
+
+describe('Preprocessors in filename. No space before closing curly', () => {
+  // see:https://github.com/progress/vscode-abl/issues/650
+  let statement = `{{&common}g-fmt__.i}`;
+  let expectedTokens = [
+    { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+    { "startIndex": 1, "endIndex": 19, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] },  // '{&common}g-fmt__.i'
+    { "startIndex": 19, "endIndex": 20, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
+
+describe('Preprocessors in filename', () => {
+  // see:https://github.com/progress/vscode-abl/issues/650
+  let statement = `{{&common}g-fmt__.i{&include_SUFFIX} &new = "new"}`;
+  let expectedTokens = [
+    { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+    { "startIndex": 1, "endIndex": 36, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] },  // '{&common}g-fmt__.i{&include_SUFFIX}'
+    { "startIndex": 36, "endIndex": 37, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 37, "endIndex": 41, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "support.other.argument.abl"] },  // '&new'
+    { "startIndex": 41, "endIndex": 42, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl"] },  // ' '
+    { "startIndex": 42, "endIndex": 43, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "keyword.operator.abl"] },  // '='
+    { "startIndex": 43, "endIndex": 44, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 44, "endIndex": 45, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
+    { "startIndex": 45, "endIndex": 48, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl"] },  // 'new'
+    { "startIndex": 48, "endIndex": 49, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] },  // '"'
+    { "startIndex": 49, "endIndex": 50, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
+
+describe('Preprocessors in filename', () => {
+  // see:https://github.com/progress/vscode-abl/issues/650
+  let statement = `{{&common}g-fmt__.i{&include_SUFFIX} }`;
+  let expectedTokens = [
+    { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+    { "startIndex": 1, "endIndex": 36, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] },  // '{&common}g-fmt__.i{&include_SUFFIX}'
+    { "startIndex": 36, "endIndex": 37, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+    { "startIndex": 37, "endIndex": 38, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
+
+describe('Preprocessors in filename', () => {
+  // see:https://github.com/progress/vscode-abl/issues/650
+  let statement = `{{&common}g-fmt__.i{&include_SUFFIX}
+    &new = "new"}`;
+  let expectedTokens = [
+    [
+      { "startIndex": 0, "endIndex": 1, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] },  // '{'
+      { "startIndex": 1, "endIndex": 36, "scopes": ["source.abl", "meta.include.abl", "entity.name.include.abl"] }  // '{&common}g-fmt__.i{&include_SUFFIX}'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 4, "scopes": ["source.abl", "meta.include.abl"] },  // '    '
+      { "startIndex": 4, "endIndex": 8, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "support.other.argument.abl"] },  // '&new'
+      { "startIndex": 8, "endIndex": 9, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl"] },  // ' '
+      { "startIndex": 9, "endIndex": 10, "scopes": ["source.abl", "meta.include.abl", "meta.include.argument.abl", "keyword.operator.abl"] },  // '='
+      { "startIndex": 10, "endIndex": 11, "scopes": ["source.abl", "meta.include.abl"] },  // ' '
+      { "startIndex": 11, "endIndex": 12, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
+      { "startIndex": 12, "endIndex": 15, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl"] },  // 'new'
+      { "startIndex": 15, "endIndex": 16, "scopes": ["source.abl", "meta.include.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] },  // '"'
+      { "startIndex": 16, "endIndex": 17, "scopes": ["source.abl", "meta.include.abl", "punctuation.section.abl"] }  // '}'
+    ]
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+});
