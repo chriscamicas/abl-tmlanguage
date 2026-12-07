@@ -257,3 +257,131 @@ describe('', () => {
   ];
   shared.itShouldMatchExpectedScopes(statement, expectedTokens);
 })
+
+describe('', () => {
+  let statement = `for each tt-cust where
+         tt-cust.custname begins "Alice"
+  no-lock by tt-custnum: /* yellow */
+  display tt-cust.custnum tt-cust.custname.
+end.`;
+  let expectedTokens = [
+    [
+      { "startIndex": 0, "endIndex": 3, "scopes": ["source.abl", "keyword.other.abl"] },  // 'for'
+      { "startIndex": 3, "endIndex": 4, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 4, "endIndex": 8, "scopes": ["source.abl", "keyword.other.abl"] },  // 'each'
+      { "startIndex": 8, "endIndex": 9, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 9, "endIndex": 16, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust'
+      { "startIndex": 16, "endIndex": 17, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 17, "endIndex": 22, "scopes": ["source.abl", "keyword.other.abl"] }  // 'where'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 9, "scopes": ["source.abl"] },  // '         '
+      { "startIndex": 9, "endIndex": 25, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custname'
+      { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 26, "endIndex": 32, "scopes": ["source.abl", "keyword.operator.abl"] },  // 'begins'
+      { "startIndex": 32, "endIndex": 33, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 33, "endIndex": 34, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
+      { "startIndex": 34, "endIndex": 39, "scopes": ["source.abl", "string.quoted.double.abl"] },  // 'Alice'
+      { "startIndex": 39, "endIndex": 40, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] }  // '"'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 2, "scopes": ["source.abl"] },  // '  '
+      { "startIndex": 2, "endIndex": 9, "scopes": ["source.abl", "keyword.other.abl"] },  // 'no-lock'
+      { "startIndex": 9, "endIndex": 10, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 10, "endIndex": 12, "scopes": ["source.abl", "keyword.other.abl"] },  // 'by'
+      { "startIndex": 12, "endIndex": 13, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 13, "endIndex": 23, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-custnum'
+      { "startIndex": 23, "endIndex": 24, "scopes": ["source.abl", "punctuation.terminator.abl"] },  // ':'
+      { "startIndex": 24, "endIndex": 25, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 25, "endIndex": 27, "scopes": ["source.abl", "comment.block.abl"] },  // '/*'
+      { "startIndex": 27, "endIndex": 35, "scopes": ["source.abl", "comment.block.abl", "comment"] },  // ' yellow '
+      { "startIndex": 35, "endIndex": 37, "scopes": ["source.abl", "comment.block.abl"] }  // '*/'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 2, "scopes": ["source.abl"] },  // '  '
+      { "startIndex": 2, "endIndex": 9, "scopes": ["source.abl", "keyword.other.abl"] },  // 'display'
+      { "startIndex": 9, "endIndex": 10, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 10, "endIndex": 25, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custnum'
+      { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 26, "endIndex": 42, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custname'
+      { "startIndex": 42, "endIndex": 43, "scopes": ["source.abl", "punctuation.terminator.abl"] }  // '.'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 3, "scopes": ["source.abl", "keyword.other.abl"] },  // 'end'
+      { "startIndex": 3, "endIndex": 4, "scopes": ["source.abl", "punctuation.terminator.abl"] }  // '.'
+    ]
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+})
+
+describe('', () => {
+  let statement = `for each tt-cust where
+         tt-cust.custname begins "Alice"
+  no-lock , first ordr of TTCUST BREAK BY tt-custnum by ordr_NO: /* yellow */
+  display tt-cust.custnum tt-cust.custname.
+end.`;
+  let expectedTokens = [
+    [
+      { "startIndex": 0, "endIndex": 3, "scopes": ["source.abl", "keyword.other.abl"] },  // 'for'
+      { "startIndex": 3, "endIndex": 4, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 4, "endIndex": 8, "scopes": ["source.abl", "keyword.other.abl"] },  // 'each'
+      { "startIndex": 8, "endIndex": 9, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 9, "endIndex": 16, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust'
+      { "startIndex": 16, "endIndex": 17, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 17, "endIndex": 22, "scopes": ["source.abl", "keyword.other.abl"] }  // 'where'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 9, "scopes": ["source.abl"] },  // '         '
+      { "startIndex": 9, "endIndex": 25, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custname'
+      { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 26, "endIndex": 32, "scopes": ["source.abl", "keyword.operator.abl"] },  // 'begins'
+      { "startIndex": 32, "endIndex": 33, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 33, "endIndex": 34, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
+      { "startIndex": 34, "endIndex": 39, "scopes": ["source.abl", "string.quoted.double.abl"] },  // 'Alice'
+      { "startIndex": 39, "endIndex": 40, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] }  // '"'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 2, "scopes": ["source.abl"] },  // '  '
+      { "startIndex": 2, "endIndex": 9, "scopes": ["source.abl", "keyword.other.abl"] },  // 'no-lock'
+      { "startIndex": 9, "endIndex": 10, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 10, "endIndex": 11, "scopes": ["source.abl", "punctuation.separator.comma.abl"] },  // ','
+      { "startIndex": 11, "endIndex": 12, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 12, "endIndex": 17, "scopes": ["source.abl", "keyword.other.abl"] },  // 'first'
+      { "startIndex": 17, "endIndex": 18, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 18, "endIndex": 22, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'ordr'
+      { "startIndex": 22, "endIndex": 23, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 23, "endIndex": 25, "scopes": ["source.abl", "keyword.other.abl"] },  // 'of'
+      { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 26, "endIndex": 32, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'TTCUST'
+      { "startIndex": 32, "endIndex": 33, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 33, "endIndex": 38, "scopes": ["source.abl", "keyword.other.abl"] },  // 'BREAK'
+      { "startIndex": 38, "endIndex": 39, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 39, "endIndex": 41, "scopes": ["source.abl", "keyword.other.abl"] },  // 'BY'
+      { "startIndex": 41, "endIndex": 42, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 42, "endIndex": 52, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-custnum'
+      { "startIndex": 52, "endIndex": 53, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 53, "endIndex": 55, "scopes": ["source.abl", "keyword.other.abl"] },  // 'by'
+      { "startIndex": 55, "endIndex": 56, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 56, "endIndex": 63, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'ordr_NO'
+      { "startIndex": 63, "endIndex": 64, "scopes": ["source.abl", "punctuation.terminator.abl"] },  // ':'
+      { "startIndex": 64, "endIndex": 65, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 65, "endIndex": 67, "scopes": ["source.abl", "comment.block.abl"] },  // '/*'
+      { "startIndex": 67, "endIndex": 75, "scopes": ["source.abl", "comment.block.abl", "comment"] },  // ' yellow '
+      { "startIndex": 75, "endIndex": 77, "scopes": ["source.abl", "comment.block.abl"] }  // '*/'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 2, "scopes": ["source.abl"] },  // '  '
+      { "startIndex": 2, "endIndex": 9, "scopes": ["source.abl", "keyword.other.abl"] },  // 'display'
+      { "startIndex": 9, "endIndex": 10, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 10, "endIndex": 25, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custnum'
+      { "startIndex": 25, "endIndex": 26, "scopes": ["source.abl"] },  // ' '
+      { "startIndex": 26, "endIndex": 42, "scopes": ["source.abl", "storage.data.table.abl"] },  // 'tt-cust.custname'
+      { "startIndex": 42, "endIndex": 43, "scopes": ["source.abl", "punctuation.terminator.abl"] }  // '.'
+    ],
+    [
+      { "startIndex": 0, "endIndex": 3, "scopes": ["source.abl", "keyword.other.abl"] },  // 'end'
+      { "startIndex": 3, "endIndex": 4, "scopes": ["source.abl", "punctuation.terminator.abl"] }  // '.'
+    ]
+  ];
+  shared.itShouldMatchExpectedScopes(statement, expectedTokens);
+})

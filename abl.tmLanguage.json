@@ -371,7 +371,7 @@
           "name": "keyword.other.abl"
         }
       },
-      "end": "(?=\\.|\\,|\\)|\\s|:)",
+      "end": "(?i)(?=[),.:\\s]|like|extent|format|decimals|init(?:i(?:al?|))?|(column-lab(?:el?)?)|label|no-undo)",
       "patterns": [
         {
           "include": "#primitive-type"
@@ -694,6 +694,9 @@
           "include": "#procedure-definition"
         },
         {
+          "include": "#record-phrase-end"
+        },
+        {
           "include": "#for-join"
         },
         {
@@ -765,6 +768,14 @@
         }
       ]
     },
+    "record-phrase-end":{
+      "match": "(?i)\\s*(where|no-lock|(exclusive(?:-lock|-loc|-lo|-l)?)|(share(?:-lock|-loc|-lo|-l|-)?)|tenant-where|use-index|table-scan|using|(no-prefe(?:tch|tc|t)?)|left|outer-join|break|by|(transact(?:ion|io|i)?))\\s*",
+      "captures": {
+        "1": {
+          "name": "keyword.other.abl"
+        }
+      }
+    },
     "declarations": {
       "patterns": [
         {
@@ -773,7 +784,7 @@
       ]
     },
     "break-by": {
-      "match": "(?i)\\s*((break)\\s+)?(by)\\s+(([a-zA-Z][a-zA-Z_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z_\\-#$%]*\\.)([a-zA-Z][a-zA-Z_\\-#$%]*)(\\[\\d+\\])?)\\b",
+      "match": "(?i)\\s*((break)\\s+)?(by)\\s+(([a-zA-Z][a-zA-Z_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z_\\-#$%]*)(\\[\\d+\\])?)\\b",
       "comment": "The match needs a space capture before the BREAK, not a word break",
       "captures": {
         "2": {
@@ -2189,7 +2200,7 @@
           "name": "keyword.other.abl"
         }
       },
-      "end": "(?i)(?=\\.)|(?=\\s+(decimals|extent|(form(?:at|a)?)|initial|label|no-undo|not|(case-sen(?:sitive|sitiv|siti|sit|si|s)?)|(column-lab(?:el|e)?)|append|bind|by-value))\\b",
+      "end": "(?i)(?=\\.)|(?=\\s+(decimals|extent|(form(?:at?)?)|(init(?:i(?:al?|))?)|label|no-undo|not|(case-sen(?:s(?:itive?|iti?|i?))?)|(column-lab(?:el?)?)|append|bind|by-value))\\b",
       "comment": "The end capture does a lookahead on . so that the 'define' capture can end ",
       "patterns": [
         {
@@ -2209,6 +2220,12 @@
         },
         {
           "include": "#parameter-name"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#comment"
         }
       ]
     },
@@ -2934,7 +2951,7 @@
       }
     },
     "define-like": {
-      "match": "(?i)\\s*(like|like-sequential)\\s+(([a-zA-Z][a-zA-Z_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z0-9_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z0-9_\\-#$%]*))",
+      "match": "(?i)\\s*(like|like-sequential)\\s+(([a-zA-Z][a-zA-Z_\\-#$%]*\\.)?([a-zA-Z][a-zA-Z0-9_\\-#$%]*\\.)*([a-zA-Z][a-zA-Z0-9_\\-#$%]*))",
       "captures": {
         "1": {
           "name": "keyword.other.abl"
@@ -4033,33 +4050,66 @@
         }
       }
     },
-    "include-file": {
-      "name": "meta.include.abl",
-      "comment": "https://docs.progress.com/bundle/abl-reference/page/Include-file-reference.html. Filesystem names can be unicode",
-      "begin": "({)\\s*(?!&)((\")([^\"]*)(\")|([\\\\\/\\w$\\-\\.]+))",
+    "include-file-unquoted": {
+      "begin": "(({&[\\/\\w$_\\-\\.#$%]+})*([\\/\\w$\\-\\.\\\\#$%]+)+({&[\\/\\w$_\\-\\.#$%]+})*)(\\s*)",
       "beginCaptures": {
         "1": {
-          "name": "punctuation.section.abl"
-        },
-        "3": {
-          "name": "punctuation.definition.string.begin.abl"
-        },
-        "4": {
-          "name": "entity.name.include.abl"
-        },
-        "5": {
-          "name": "punctuation.definition.string.end.abl"
-        },
-        "6": {
           "name": "entity.name.include.abl"
         }
       },
-      "end": "\\s*(\\s*})\\s*",
+      "end": "(?=\\s*}(?![\\w_-]))",
+      "patterns": [
+        {
+          "include":"#include-file-args"
+        }
+      ]
+    },
+    "include-file-double-quotes": {
+      "begin": "((\")([\\/\\w$\\-\\s\\.\\\\]+)(\"))",
+      "beginCaptures": {
+        "2": {
+          "name": "punctuation.definition.string.begin.abl"
+        },
+        "3": {
+          "name": "entity.name.include.abl"
+        },
+        "4": {
+          "name": "punctuation.definition.string.end.abl"
+        }
+      },
+      "end": "(?=\\s*})",
+      "patterns": [
+        {
+          "include":"#include-file-args"
+        }
+      ]
+    },
+    "include-file-single-quotes": {
+      "begin": "((')([\\/\\w$\\-\\s\\.\\\\]+)('))",
+      "beginCaptures": {
+        "2": {
+          "name": "punctuation.definition.string.begin.abl"
+        },
+        "3": {
+          "name": "entity.name.include.abl"
+        },
+        "4": {
+          "name": "punctuation.definition.string.end.abl"
+        }
+      },
+      "end": "(?=\\s*})",
       "endCaptures": {
         "1": {
           "name": "punctuation.section.abl"
         }
       },
+      "patterns": [
+        {
+          "include":"#include-file-args"
+        }
+      ]
+    },
+    "include-file-args": {
       "patterns": [
         {
           "include": "#preprocessor-reference"
@@ -4110,6 +4160,34 @@
         },
         {
           "include": "#comment"
+        }
+      ]
+    },
+    "include-file": {
+      "comment": "https://docs.progress.com/bundle/abl-reference/page/Include-file-reference.html. Filesystem names can be unicode",
+      "name": "meta.include.abl",
+      "begin": "({)(?!&)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.abl"
+        }
+      },
+      "end": "\\s*(\\s*})\\s*",
+      "XXend": "\\s*(\\s*})((?!)[\\w_-])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.abl"
+        }
+      },
+      "patterns": [
+        {
+          "include":"#include-file-double-quotes"
+        },
+        {
+          "include":"#include-file-single-quotes"
+        },
+        {
+          "include":"#include-file-unquoted"
         }
       ]
     },
