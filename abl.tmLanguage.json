@@ -506,6 +506,9 @@
       "name": "meta.statements.abl",
       "patterns": [
         {
+          "include": "#disable-triggers"
+        },
+        {
           "include": "#delete-record"
         },
         {
@@ -4209,6 +4212,28 @@
         }
       }
     },
+    "disable-triggers": {
+      "begin": "\\s*([Dd][Ii][Ss][Aa][Bb][Ll][Ee])\\s*",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.abl"
+        }
+      },
+      "end": "\\s*([Ll][Oo][Aa][Dd]|[Dd][Uu][Mm][Pp])\\s*",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.other.abl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#keywords"
+        }
+      ]
+    },
     "comment": {
       "patterns": [
         {
@@ -4267,6 +4292,9 @@
       "name": "string.quoted.single.abl",
       "patterns": [
         {
+          "include": "#substitute-arg"
+        },
+        {
           "include": "#escape-char"
         }
       ]
@@ -4290,9 +4318,21 @@
       "name": "string.quoted.double.abl",
       "patterns": [
         {
+          "include": "#substitute-arg"
+        },
+        {
           "include": "#escape-char"
         }
       ]
+    },
+    "substitute-arg": {
+      "match": "(&[1-9])",
+      "captures": {
+        "1": {
+          "name": "constant.other.placeholder.abl"
+        }
+      }
+
     },
     "dll-type": {
       "match": "(?i)\\b(byte|unsigned-short|short|unsigned-long|long|int64|float)\\b",

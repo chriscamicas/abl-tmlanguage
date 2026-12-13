@@ -75,6 +75,7 @@ The ABL-specific scopes produced by the ABL grammar listed in the table below. T
 |constant.language.abl                            | `99/99/9999` (or similar) when used as a format clause |
 |constant.language.abl                            | `true`, `false`, `yes`, `no`, `?` (unknown value) |
 |constant.numeric.abl                             | `0x00`-`0xFF`, `0`-`9`, scientific notation |
+|constant.other.placeholder.abl                   | `&1` and friends in a string (for the `SUBSTITUTE` function)
 |entity.name.function.abl                         | Method call, property call, method name, property name, handle attributes, handle methods, event names |
 |entity.name.function.preprocessor.abl            | Preprocessor names, including built-ins like `opsys` and `process-architecture` |
 |entity.name.include.abl                          | Include file names |

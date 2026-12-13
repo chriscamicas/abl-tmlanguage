@@ -18,7 +18,7 @@ message 1234.`;
       { "startIndex": 5, "endIndex": 15, "scopes": ["source.abl", "support.function.abl"] },  // 'substitute'
       { "startIndex": 15, "endIndex": 16, "scopes": ["source.abl", "meta.brace.round.abl"] },  // '('
       { "startIndex": 16, "endIndex": 17, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.begin.abl"] },  // '"'
-      { "startIndex": 17, "endIndex": 19, "scopes": ["source.abl", "string.quoted.double.abl"] },  // '&1'
+      { "startIndex": 17, "endIndex": 19, "scopes": ["source.abl", "string.quoted.double.abl", "constant.other.placeholder.abl"] },  // '&1'
       { "startIndex": 19, "endIndex": 20, "scopes": ["source.abl", "string.quoted.double.abl", "punctuation.definition.string.end.abl"] },  // '"'
       { "startIndex": 20, "endIndex": 21, "scopes": ["source.abl", "punctuation.separator.comma.abl"] },  // ','
       { "startIndex": 21, "endIndex": 22, "scopes": ["source.abl"] },  // ' '
