@@ -1,3 +1,9 @@
+1.4.8
+=====
+
+- 🐛 Fix for `Disable triggers for` (#96)
+- ✨ Format placeholders in substitute statement (#97)
+
 1.4.7
 =====
 
